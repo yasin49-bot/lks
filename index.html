@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light"><head><meta charset="utf-8"><title>Penilaian LKS RAC 38c</title>
+<meta name="claude:search" content="Aplikasi web penilaian lomba LKS Refrigeration and Air Conditioning (skill 38c). Juri memilih peserta, mengisi hasil observasi dan pengukuran per aspek, nilai dihitung otomatis dan rekap peringkat ditampilkan. Mirip marking form WorldSkills CIS.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#ffffff;color-scheme:light;--sf:#fff;--tx:#1b2430;--mu:#667085;--bd:#dde1e7;--ac:#0b5cab;--ok:#13795b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12161c;--sf:#1b222b;--tx:#e8ecf1;--mu:#98a2b3;--bd:#2e3845;--ac:#5aa6ee;--ok:#4fd1a5;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12161c;--sf:#1b222b;--tx:#e8ecf1;--mu:#98a2b3;--bd:#2e3845;--ac:#5aa6ee;--ok:#4fd1a5;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--sf);border-bottom:1px solid var(--bd);padding:12px 14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+h1{font-size:17px;margin:0 0 8px}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+input,select,button{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:7px 9px}
+button{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tot{margin-left:auto;font-weight:700;font-size:18px;color:var(--ok)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px}nav button{white-space:nowrap}nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{padding:0 14px 40px;max-width:900px;margin:auto}
+details{background:var(--sf);border:1px solid var(--bd);border-radius:10px;margin-bottom:10px}
+summary{padding:10px 12px;cursor:pointer;display:flex;gap:8px;font-weight:600}summary span{flex:1}summary em{font-style:normal;color:var(--ok)}
+.r{display:grid;grid-template-columns:1fr 96px 58px;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--bd)}
+.r small{display:block;color:var(--mu)}.r input,.r select{width:100%}.r b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ok)}.r u{text-decoration:none;font-weight:600}.rg{margin-top:4px;font-size:12px;color:var(--mu)}.rg input{width:76px;padding:3px 6px;margin:0 2px}.mini{font-size:12px;padding:2px 8px;margin-left:4px}#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}.bd{font-style:normal;font-size:12px;color:var(--mu);font-weight:400}button:disabled{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;background:var(--sf);font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:right}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+.wrap{overflow-x:auto}.ck{grid-column:1/-1;display:grid;gap:5px;padding:2px 0 6px}.ck label{display:flex;gap:8px;align-items:flex-start;font-size:14px}.ck input{width:auto;margin-top:3px}.r span{text-align:center;color:var(--mu)}.em{color:var(--mu);padding:20px 0}.note{color:var(--mu);font-size:12px;margin-top:10px}
+</style></head><body>
+<header><h1>Penilaian LKS RAC 38c</h1>
+<div class="row"><select id="sel" onchange="pick(this.value)"></select>
+<input id="nm" placeholder="Nama peserta" size="14"><button class="p" onclick="add()">Tambah</button>
+<button id="del" onclick="del()">Hapus</button><button id="lk" class="p" onclick="lock()"></button><span class="tot" id="top"></span></div></header>
+<nav id="tabs"></nav><main id="app"></main>
+<script>
+const c=(l,n,f)=>[l,'c',n,f],e=(l,n=3)=>[l,'e',n],y=(l,m)=>[l,'y',m],o=l=>[l,'o'],le=(l,v)=>[l,'le',v],ge=(l,v)=>[l,'ge',v];
+const br=(l,n=4)=>c(l,n),bl=['M1','M2','M3','M4'];
+const S=[
+["A1","Electrical komponen & control board",2.9,[c("M1 Electrical control board",3),c("M2 Komponen luar board",4),c("M3 Komponen dalam board",5),c("M4 Instalasi wiring",6)]],
+["A2","Layout kompresor, fan, kondensor",1.5,[c("M1 Kompresor",4),c("M2 Fan",4),c("M3 Kondensor",4)]],
+["A3","Ice rink",2.8,[e("M1 Titik brazing tidak memenuhi"),c("M2 Hasil visual ice rink",7),c("M3 Dimensi ice rink",7)]],
+["A4","Pipa kapiler, adapter TXV, adapter T",1.2,[c("M1 Kapiler HPG & LPG",9),c("M2 Adapter TXV",4),c("M3 Adapter T 3/8 to 1/4",4)]],
+["A5","Bentuk & dimensi heat recovery coil",2.5,[c("M1 Bentuk final HRC",4),c("M2 Dimensi HRC",6)]],
+["A6","Heat recovery (bending)",2.6,[y("M1 Jumlah bending 17 lokasi",.8),c("M2 Bending b1 & b2 90°",2),e("M3 Lokasi penyok/gores")]],
+["A7","Hasil brazing HRC",2.4,[c("M1 Brazing sisi atas",16),c("M2 Brazing sisi bawah",16),c("M3 Brazing sisi samping",8)]],
+["A8","Kualitas & estetika HRC",2.8,[y("M1 Simetris, tidak jajaran genjang",.5),e("M2 Celah >0.5 mm atas",16),e("M3 Celah >0.5 mm bawah",16),e("M4 Celah >0.5 mm samping",8),y("M5 Bersih, minim oksidasi",.4),y("M6 HRC tidak bocor",.7)]],
+["A9","Proses Task A (live marking)",1.5,[e("M1 Titik bocor terlewat (sabun)"),le("M2 Durasi (menit)",75)]],
+["B2","Layout pressure gauge",1.3,[c("M1 Low pressure gauge",5),c("M2 High pressure gauge",5)]],
+["B3","Hand valve, ducting cable, duradus",1.5,[c("M1 Hand valve (2)",6),y("M2 Ducting cable sesuai",.5),y("M3 Duradus sesuai",.5)]],
+["B4","Setting dual pressure controller",3.5,[y("M1 Lapor sebelum setting",.5),["M2 Cut in LP (kPa)",'rg',190,200],["M3 Cut out LP (kPa)",'rg',103,111],["M4 Cut out HP (kPa)",'rg',1626,1741],c("M5 Kolom dokumen benar",4),y("M6 Bacaan digital jelas",.7)]],
+["B5","House keeping Task B",.6,[c("M1 House keeping",4)]],
+["C1","Pipework A: brazing",6.4,[c("M1 PA1 (2 lokasi)",8),br("M2 PA2"),br("M3 PA3"),c("M4 PA4 (2 lokasi)",8),br("M5 Schrader HP"),br("M6 PA5"),br("M7 PA6"),c("M8 PA7 (2 lokasi)",8),br("M9 PA8"),br("M10 PA10"),br("M11 PA11"),br("M12 PA9"),br("M13 PA13")]],
+["C2","Pipework A: bending",1.6,[e("M1 PA9"),e("M2 PA1"),e("M3 PA3"),e("M4 PA5"),e("M5 PA7"),e("M6 PA10"),e("M7 PA14"),e("M8 PA12")]],
+["C3","Pipework A: bracket",1.5,[y("M1 PA1",.3),y("M2 PA3",.3),y("M3 PA7",.3),y("M4 PA9",.3),y("M5 PA13",.3)]],
+["C4","Pipework A: visual & waktu",4.5,[e("M1 PA1"),e("M2 PA3"),e("M3 PA5"),e("M4 PA7"),e("M5 PA8"),e("M6 PA9"),e("M7 PA12"),e("M8 PA14"),c("M9 Flare nut kencang",14),le("M10 Waktu C1 (menit)",100)]],
+["C5","Pipework B/C: brazing",1.2,[br("M1 PB1"),br("M2 PB3"),br("M3 PC1")]],
+["C6","Pipework B/C: bending & bracket",.7,[e("M1 Bending PB1"),e("M2 Bending PB3"),y("M3 Pipe bracket PB3",.3)]],
+["C7","Pipework B/C: visual, flare nut, waktu",1.9,[e("M1 Visual PB1"),e("M2 Visual PB3 & PC1"),c("M3 Flare nut kencang",6),le("M4 Waktu C2 (menit)",40),y("M5 Filter dryer belum terpasang",.4)]],
+["C8","Pipework D: brazing",2.8,[br("M1 PD1"),br("M2 PD2"),br("M3 PD3"),br("M4 PD4"),br("M5 PD5"),c("M6 PD6 (2 lokasi)",8)]],
+["C9","Pipework D: bending & bracket",1.7,[e("M1 Bending PD2"),e("M2 Bending PD4"),e("M3 Bending PD6"),e("M4 Bending PD3"),y("M5 Bracket PD2",.3),y("M6 Bracket PD3",.3),y("M7 Bracket PD6",.3)]],
+["C10","Pipework D: visual, flare nut, waktu",1.7,[e("M1 Visual PD2"),e("M2 Visual PD3"),e("M3 Visual PD6"),c("M4 Flare nut kencang",6),le("M5 Waktu C3 (menit)",50)]],
+["D1","Pressure test",5.6,[y("M1 N2 step by step",.5),y("M2 Valve & TXV dibuka",1),c("M3 Test 50%",2),c("M4 Cek sabun",4),y("M5 Gauge ditutup sebelum full",.4),ge("M6 N2 diisi (psig)",160),c("M7 Test 100%",2),y("M8 Akses valve HP & LP",.5),y("M9 Dokumen lengkap + TTD",.5)]],
+["E1","Instalasi & koneksi elektrikal",3.8,[c("M1 Kabel sumber",9),c("M2 Kompresor & fan",8),c("M3 Dual pressure controller",7),c("M4 SV1",8),c("M5 SV2",8),c("M6 Kabel sensor",4)]],
+["E2","Electrical commissioning",2,[c("M1 Dokumentasi pengukuran",15)]],
+["F1","Evakuasi",3.6,[y("M1 Tunjukkan 0 psig",.4),c("M2 Instalasi vakum",2),le("M3 Level vakum (micron)",1500),le("M4 Naik vakum upaya 1 (micron)",5000),le("M5 Naik vakum upaya 2 (micron)",5000),c("M6 Dokumen evakuasi",5),y("M7 Vakum digital jelas",.7)]],
+["F2","Charging",2.3,[y("M1 Hose tervakum",.5),y("M2 Timbang tabung",.3),y("M3 Pre-charge liquid",.3),y("M4 Jumlah charge sesuai",.3),c("M5 Dokumen charging",4),y("M6 Leak detector",.5)]],
+["G1","Pengoperasian awal",1.5,[y("M1 Aman tanpa trip MCB",.5),y("M2 Benar tanpa modifikasi",.5),y("M3 Live-neutral benar",.5)]],
+["G2","Commissioning (dokumen)",4.8,[c("M1 Pre-commissioning",2),c("M2 Catatan waktu",2),c("M3 Dokumen I",4),c("M4 Dokumen II",9)]],
+["G3","Final commissioning",8.2,[ge("M1 Hot water (°C)",40),le("M2 Cold water (°C)",0),c("M3 Cover komponen",6),c("M4 Standar komponen refrigeration",4),c("M5 Instalasi sensor",4),c("M6 Fungsi ice rink (kriteria)",4),y("M7 Fungsi gauge",.5),c("M8 Kabel duct luar",7),c("M9 Setting DTC",4),y("M10 Fungsi panel kontrol",1),c("M11 Isolasi armaflex (kondisi 0-4)",4)]],
+["G4","Posisi komponen tambahan",2,[c("M1 Solenoid valve 1",3),c("M2 Solenoid valve 2",3),y("M3 Check valve",.4),c("M4 TXV",3)]],
+["G5","Final piping",2.5,[e("M1 Jarak pipa <15 mm"),e("M2 Vertikal/horizontal"),y("M3 Filter dryer dipasang terakhir",.5),c("M4 Jalur gas & liquid",2),e("M5 Potensi getaran")]],
+["G6","Declare to finish",2.9,[c("M1 Lepas & simpan tabung",2,.3),y("M2 Timbang tabung",.4),y("M3 Lepas manifold benar",.7),ge("M4 Selisih waktu (menit)",15)]],
+["H1","K3 Task A",2.8,[e("M1 Teguran APD"),e("M2 Teguran kontaminan"),e("M3 Teguran kondisi aman"),y("M4 Tanpa insiden",.7),c("M5 House keeping",5)]],
+["H2","K3 Task B",2.3,[e("M1 Teguran APD"),e("M2 Teguran kondisi aman"),e("M3 Pipa/komponen terbuka"),y("M4 Tanpa insiden",.7)]],
+["H3","K3 Task C",2.9,[e("M1 Teguran APD"),e("M2 Teguran kondisi aman"),e("M3 Teguran kontaminan"),e("M4 Teguran nitrogen"),y("M5 Tanpa insiden",.7)]],
+["H4","K3 Task D-G",1.7,[e("M1 Teguran APD"),e("M2 Teguran kondisi aman"),y("M3 Tanpa insiden",.7)]]
+];
+const B4=["Filler tidak berlebihan","Filler tidak kurang","Sambungan bersih","Tidak ada crack/pinhole"],B8=(a,b)=>[...B4.map(x=>a+': '+x),...B4.map(x=>b+': '+x)],TX=["Brazing bersih","Tidak excessive/less/crack/pinhole","Bagian dalam pipa bersih (N2)","Penanganan benar (lubang ditutup)"];
+const E8=["Terminal pakai skun, tanpa serabut","Kabel L,N,G kuat di terminal","Warna kabel sesuai standar","Pin terminal sesuai R.0012","Jalur keluar panel benar","Rapi lewat duct kabel","Di luar duct diikat insulock","Tidak bergesekan dengan pipa/komponen"],UP=["Upaya #1","Upaya #2"],HK=["Gas tertutup, tekanan selang 0","Peralatan & bahan tertata rapi","Area kerja & objek bersih","Tidak ada alat/bahan rusak atau di luar garis"];
+const REQ={
+"A1.0":["Letak board rata dengan tepi frame (±0 mm)","Semua baut dudukan kencang","Board kokoh, tidak goyang"],
+"A1.1":["Dimensi board sesuai R.0013","Komponen luar lengkap sesuai R.0014","Komponen luar kuat & simetris","5 kabel gland kuat & simetris"],
+"A1.2":["Komponen dalam lengkap sesuai drawing","Label nama tiap komponen","Komponen kuat & estetik","Terminal X1 = 12 pin","Terminal X2 minimal 7 pin"],
+"A1.3":["Kabel kuat, skun sesuai","Warna & ukuran sesuai PUIL","Ground tersambung body panel (ohm meter)","Bonding body-pintu panel baik (ohm meter)","Rapi di duct; luar duct diikat mount tie/spiral","Semua kabel bernomor sesuai wiring diagram"],
+"A2.0":["Kompresor center ±2 mm","Baut dudukan kencang","d1 = 100 ±2 mm","Kokoh, tidak goyang"],
+"A2.1":["Fan center ±2 mm","Tidak menyentuh komponen lain kecuali koil","Baut dudukan kencang","Kokoh, tidak goyang"],
+"A2.2":["Kondensor center ±2 mm","Tidak menyentuh komponen lain kecuali fan","Baut dudukan kencang","Kokoh, tidak goyang"],
+"A3.1":["Geometri sesuai R.006","End cap sesuai","Schrader/service valve sesuai R.006","Luar bersih dari kerak brazing","Dalam bersih (brazing N2/OFN)","Maks 3 bengkok/penyok pada pipa lurus","Penanganan pipa benar"],
+"A3.2":["d1 = 40 ±2 mm","d2 = 40 ±2 mm","d3 = 320 ±2 mm","d4 = 160 ±2 mm","d5 = 205 ±2 mm","d6 = 135 ±2 mm","d7 = 135 ±2 mm"],
+"A4.0":["Brazing kapiler HPG bersih","HPG tidak excessive/less/crack/pinhole","Gulungan HPG rapi","d4 = 160 ±2 mm","Brazing kapiler LPG bersih","LPG tidak excessive/less/crack/pinhole","Gulungan LPG rapi","Dalam kapiler LPG bersih, tanpa kerak","Penanganan HPG & LPG benar"],
+"A4.1":TX,"A4.2":TX,
+"A5.0":["Geometri sesuai R.008","Ukuran material pipa benar","Penanganan HRC benar (lubang ditutup)","Pipa lurus, maks 3 bengkok/penyok"],
+"A5.1":["d1 = 210 ±2 mm","d2 = 210 ±2 mm","d3 = 200 ±2 mm","d4 = 35 ±2 mm","d5 = 50 ±2 mm","d6 = 50 ±2 mm"],
+"A6.1":["Bending b1 90° ±2°","Bending b2 90° ±2°"],
+"B2.0":["Posisi LPG sesuai R.0010","Jarak LPG-DPC = HPG-DPC ±2 mm","Semua baut terpasang","LPG kokoh","Jarak LPG & HPG ke sudut atas cradle sama ±2 mm"],
+"B2.1":["Posisi HPG sesuai R.0010","Jarak HPG-DPC = LPG-DPC ±1 mm","Semua baut terpasang","HPG kokoh","Jarak HPG & LPG ke sudut atas cradle sama ±1 mm"],
+"B3.0":["Hand valve 1 di cradle horizontal","Baut HV1 terpasang","HV1 kokoh","Hand valve 2 di cradle horizontal","Baut HV2 terpasang","HV2 kokoh"],
+"B4.4":["LP cut out benar","LP differential benar","LP cut in benar","HP cut out benar (min. setara 55°C)"],
+"B5.0":HK,"H1.4":[...HK,"Coil diserahkan dalam keadaan tertutup"],
+"C1.0":B8('PA1-kompresor','PA1-T joint'),"C1.3":B8('PA4-T joint bawah','PA4-T joint atas'),"C1.7":B8('PA7-T joint PA1','PA7-T joint PA8'),"C8.5":B8('T joint','Suction kompresor'),
+"D1.2":UP,"D1.3":["14 sambungan HPGL tanpa terlewat","5 sambungan HPLL tanpa terlewat","2 sambungan LPLL tanpa terlewat","8 sambungan LPLL tanpa terlewat"],"D1.6":UP,
+"E1.0":[...E8,"Kabel stecker rapi (kabel dalam & isolasi tak terlihat)"],"E1.1":E8,"E1.3":E8,"E1.4":E8,
+"E1.2":["Terminal pakai skun, tanpa serabut","Kabel L dan G/PE kuat","Pin terminal sesuai R.0012","Jalur keluar panel benar (W3)","Rapi lewat duct","Di luar duct diikat insulock","Tidak bergesekan dengan pipa/komponen"],
+"E1.5":["Sambungan sensor pakai skun sesuai","Terpasang kuat pada DTC","Jalur sensor terpisah dari kabel power","Diikat mount tie, rapi, tidak menjuntai"],
+"E2.0":["Tegangan active to earth","Tegangan neutral to earth","Tegangan active to neutral","Kontinuitas grounding steker-control panel","Kontinuitas grounding steker-kompresor","Kontinuitas grounding steker-motor fan","Kontinuitas grounding steker-body panel","Kontinuitas steker-active control panel","Kontinuitas steker-neutral control panel","Tahanan isolasi active-kompresor (body)","Tahanan isolasi active to earth","Short circuit test active to neutral","Short circuit test active to earth","Tidak ada kesalahan pengukuran","Pernyataan keamanan sistem terisi benar"],
+"F1.1":["Akses pompa vakum ke sisi tekanan tinggi & rendah","Vakum gauge dapat diisolasi dari pompa"],
+"F1.5":["Waktu mulai evakuasi terisi benar","Level vakum awal benar, satuan benar","Level vakum setelah 10 menit benar","Waktu selesai evakuasi terisi benar","Tanda tangan juri"],
+"F2.4":["Berat tabung sebelum pengisian (satuan benar)","Berat tabung setelah pengisian (satuan benar)","Jumlah total refrigerant (satuan benar)","Tanda tangan juri"],
+"G2.0":["Ambient temperatur","Jenis refrigerant"],"G2.1":["Jam mulai menyalakan terisi","Jam running normal terisi"],
+"G2.2":["Berat refrigerant","Suction pressure","Evaporation temperature","Evaporator outlet temperature"],
+"G2.3":["Discharge pressure","Condensing temperature","Condenser outlet temperature","Liquid line subcooling","Superheat evaporator","Suction pipe temperature","Total suction superheat","Dokumen charging lengkap + TTD juri","Compressor operating current"],
+"G3.2":["Cover panel listrik kompresor","Cover pressure controller","Semua tutup akses valve","Cover cable duct rapi","Tidak ada kabel menjuntai","Tidak ada kabel menyentuh pipa/komponen"],
+"G3.3":["Arah kedua hand valve benar","Tanda arah filter dryer jelas & benar","Sight glass mudah dilihat","Arah SV1 & SV2 benar"],
+"G3.4":["Bulb TXV sesuai instruksi","Sensor DTC 1 sesuai fungsi","Sensor DTC 2 sesuai fungsi","Kapiler bulb rapi"],
+"G3.7":["Ukuran duct 50x50","Layout 2 duct sesuai R.0014","Duct kuat di papan belakang","Sambungan siku potongan 45°","Potongan cover rapi & halus","Cover sesuai bentuk/ukuran duct","Lubang jalur duct halus & sesuai board"],
+"G3.8":["Cut out & diferensial cooling DTC benar","Cut out & diferensial heating DTC benar","Delay DTC 1 sesuai","Delay DTC 2 sesuai"],
+"G4.0":["Terpasang kokoh","Tegak lurus 90° ±2°","Letak sesuai R.0011"],"G4.1":["Terpasang kokoh","Tegak lurus 90° ±2°","Letak sesuai R.0011"],
+"G4.3":["Letak sesuai R.0011","Arah pemasangan benar","Mudah diatur dengan obeng"],
+"G5.3":["Jalur masuk/keluar gas & liquid HRC benar","Jalur masuk/keluar gas & liquid kondensor benar"],
+"G6.0":["Lepas refrigerant seminimal mungkin","Tidak bocor, tutup port terpasang"]};
+S.forEach(s=>s[3].forEach((a,j)=>{const k=s[0]+'.'+j,n=a[2];if(a[1]!=='c'||REQ[k])return;
+ if(/^C(1|5|8)$/.test(s[0]))REQ[k]=n==4?B4:B8('Sambungan 1','Sambungan 2');
+ else if(s[0]==='A7')REQ[k]=Array.from({length:n},(_,q)=>'Titik '+(q+1)+' memenuhi 4 kriteria');
+ else if(/Flare/.test(a[0]))REQ[k]=Array.from({length:n},(_,q)=>'Flare nut '+(q+1)+' kencang')}));
+const R=(i,j)=>REQ[S[i][0]+'.'+j];
+const ck=(p,i,j)=>{const r=R(i,j);if(!r)return'';const b=(p.k&&p.k[S[i][0]+'.'+j])||'';return '<div class="ck">'+(p.lock?'':`<button ${dis(p,i,j)} onclick="zero(${i},${j})">Set 0 (tidak ada yang terpenuhi)</button>`)+r.map((t,k)=>`<label><input ${dis(p,i,j)} type="checkbox" ${b[k]==='1'?'checked':''} onchange="tick(${i},${j},${k},this.checked)">${t}</label>`).join('')+'</div>'};
+function zero(i,j){if(isL(cur(),i,j))return;const p=cur(),key=S[i][0]+'.'+j;p.k=p.k||{};p.k[key]='0'.repeat(R(i,j).length);p.s[i+'.'+j]=0;p.lk=p.lk||{};p.lk[i+'.'+j]=1;save();render()}
+const filled=(p,i,j)=>{const v=p.s[i+'.'+j];return v!==undefined&&v!==''};
+const missing=p=>{let n=0;S.forEach((s,i)=>s[3].forEach((a,j)=>{if(!filled(p,i,j))n++}));return n};
+const subMissing=(p,i)=>S[i][3].filter((a,j)=>!filled(p,i,j)).length;
+function lkUpd(){const p=cur(),b=$('#lk');if(!p){b.style.display='none';return}b.style.display='';const m=missing(p);b.textContent=p.lock?'🔒 Terkunci (buka)':m?'Kunci ('+m+' dari '+S.reduce((t,s)=>t+s[3].length,0)+' aspek kosong)':'Kunci nilai';b.disabled=!p.lock&&m>0;document.querySelectorAll('[data-x]').forEach(el=>{const n=subMissing(p,+el.dataset.x);el.textContent=n?'· '+n+' kosong':'· ✓ lengkap'})}
+function lock(){const p=cur();if(!p||(!p.lock&&missing(p)))return;p.lock=!p.lock;save();render()}
+function tick(i,j,k,ch){if(isL(cur(),i,j))return;const p=cur(),key=S[i][0]+'.'+j,n=R(i,j).length;p.k=p.k||{};const b=(p.k[key]||'').padEnd(n,'0').split('');b[k]=ch?'1':'0';p.k[key]=b.join('');p.s[i+'.'+j]=b.filter(x=>x==='1').length;save();upd();rowSync(i,j)}
+const GN={A:"A Fabrikasi",B:"B Layout",C:"C Pemipaan",D:"D Pressure",E:"E Elektrikal",F:"F Vakum & Charging",G:"G Commissioning",H:"H K3"};
+const GK=Object.keys(GN);let tab='A',D={p:[],sel:null};
+const $=s=>document.querySelector(s);
+try{D=JSON.parse(localStorage.getItem('lks38c'))||D}catch(x){}
+const save=()=>{try{localStorage.setItem('lks38c',JSON.stringify(D))}catch(x){}};
+const cur=()=>D.p.find(p=>p.id===D.sel);
+const fx=a=>a[1]==='y'?a[2]:a[1]==='c'?a[3]:undefined;
+function share(s){let f=0,n=0;s[3].forEach(a=>{const v=fx(a);v!==undefined?f+=v:n++});return n?(s[2]-f)/n:0}
+function mk(a,v,sh){if(v===undefined||v==='')return 0;const w=fx(a)??sh,t=a[1];
+ if(t==='y'||t==='o')return v==='Y'?w:0;v=+v;
+ if(t==='c')return w*Math.min(1,Math.max(0,v/a[2]));
+ if(t==='e')return w*Math.max(0,1-v/a[2]);
+ if(t==='rg')return v>=a[2]&&v<=a[3]?w:0;if(t==='le')return v<=a[2]?w:0;return v>=a[2]?w:0}
+function subScore(p,i){const s=S[i],sh=share(s);let t=0;s[3].forEach((a,j)=>t+=mk(a,p.s[i+'.'+j],sh));return Math.min(t,s[2])}
+const gMax=g=>S.reduce((t,s)=>t+(s[0][0]===g?s[2]:0),0);
+const gScore=(p,g)=>S.reduce((t,s,i)=>t+(s[0][0]===g?subScore(p,i):0),0);
+const total=p=>S.reduce((t,s,i)=>t+subScore(p,i),0);
+const f2=n=>n.toFixed(2);
+function hint(a){const t=a[1];return t==='c'?'terpenuhi dari '+a[2]:t==='e'?'jumlah kesalahan (maks '+a[2]+')':t==='rg'?'isi tekanan (kPa)':t==='le'?'harus ≤ '+a[2]:t==='ge'?'harus ≥ '+a[2]:t==='o'?'sesuai toleransi?':'Ya / Tidak (maks '+a[2]+')'}
+const OPT={"G3.5":[1,["Belum terbentuk es di water container","Es mulai menyelimuti pipa ice rink","Es menyatu di antara pipa (min. 1 lokasi)","Air di tank sepenuhnya menjadi es"]],"G3.10":[0,["Kondisi 0: tidak dipasang armaflex","Kondisi 1: dipasang tapi tidak di semua pipa","Kondisi 2: di semua pipa, tidak diikat/dilem","Kondisi 3: diikat tali ties, kurang rapat","Kondisi 4: dilem, rapat & efektif"]]};
+function field(p,i,j,a){const v=p.s[i+'.'+j]??'',t=a[1],op=OPT[S[i][0]+'.'+j];if(op)return `<select ${dis(p,i,j)} onchange="setv(${i},${j},this.value,this)"><option value="">-</option>${op[1].map((x,q)=>`<option value="${op[0]+q}" ${String(v)===String(op[0]+q)?'selected':''}>${op[0]+q}. ${x}</option>`).join('')}</select>`;
+ if(t==='y'||t==='o')return `<select ${dis(p,i,j)} onchange="setv(${i},${j},this.value,this)"><option value="">-</option><option ${v==='Y'?'selected':''} value="Y">Ya</option><option ${v==='N'?'selected':''} value="N">Tidak</option></select>`;
+ return `<input ${dis(p,i,j)} type="number" inputmode="decimal" step="any" value="${v}" onchange="setv(${i},${j},this.value,this)">`}
+function pageG(p){let h='';S.forEach((s,i)=>{if(s[0][0]!==tab)return;const sh=share(s);
+ h+=`<details ${s[0]==open_?'open':''} ontoggle="if(this.open)open_='${s[0]}'"><summary><span>${s[0]} ${s[1]} <i data-x="${i}" class="bd"></i></span><em data-s="${i}">${f2(subScore(p,i))}</em>/${s[2]}</summary>`;
+ s[3].forEach((a,j)=>h+=`<div class="r"><div>${a[0]}<small>${hint(a)} · maks <u>${f2(fx(a)??sh)} poin</u> <span data-l="${i}.${j}">${lkBtn(p,i,j)}</span></small>${a[1]==='rg'?rgEd(i,j,a):''}</div>${R(i,j)?`<span data-c="${i}.${j}">${p.s[i+'.'+j]||0} / ${a[2]}</span>`:field(p,i,j,a)}<b data-m="${i}.${j}">${f2(mk(a,p.s[i+'.'+j],sh))}</b>${ck(p,i,j)}</div>`);h+='</details>'});return h}
+let open_='';
+function rekap(){const r=[...D.p].sort((a,b)=>total(b)-total(a));
+ let h='<div class="wrap"><table><tr><th>#</th><th>Peserta</th>'+GK.map(g=>`<th>${g}</th>`).join('')+'<th>Total</th></tr>';
+ r.forEach((p,k)=>h+=`<tr><td>${k+1}</td><td>${p.lock?'🔒 ':''}${esc(p.n)}</td>${GK.map(g=>`<td>${f2(gScore(p,g))}</td>`).join('')}<td><b>${f2(total(p))}</b></td></tr>`);
+ h+='<tr><th></th><th>Maks</th>'+GK.map(g=>`<th>${f2(gMax(g))}</th>`).join('')+'<th>100.00</th></tr></table></div><p><button onclick="cp()">Salin rekap</button></p>';
+ return r.length?h:'<p class=em>Belum ada peserta.</p>'}
+const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function cp(){const t=[...D.p].sort((a,b)=>total(b)-total(a)).map((p,k)=>[k+1,p.n,...GK.map(g=>f2(gScore(p,g))),f2(total(p))].join('\t')).join('\n');try{navigator.clipboard.writeText('No\tPeserta\t'+GK.join('\t')+'\tTotal\n'+t)}catch(x){}}
+const isL=(p,i,j)=>p.lock||(p.lk&&p.lk[i+'.'+j]);
+const dis=(p,i,j)=>isL(p,i,j)?'disabled':'';
+function msg(t){let m=$('#toast');if(!m){m=document.createElement('div');m.id='toast';document.body.appendChild(m)}m.textContent=t;m.style.opacity=1;clearTimeout(m._t);m._t=setTimeout(()=>m.style.opacity=0,2200)}
+function lkBtn(p,i,j){if(p.lock)return'';if(p.lk&&p.lk[i+'.'+j])return `<button class="mini" onclick="unl(${i},${j},this)">🔒 terkunci · buka</button>`;return R(i,j)&&filled(p,i,j)?`<button class="mini" onclick="lk1(${i},${j})">Kunci aspek</button>`:''}
+function rowSync(i,j){const p=cur(),r=document.querySelector(`[data-l="${i}.${j}"]`);if(!r)return;r.innerHTML=lkBtn(p,i,j);const row=r.closest('.r'),d=!!isL(p,i,j);row.querySelectorAll('input:not(.rgi),select,.ck button').forEach(x=>x.disabled=d)}
+function lk1(i,j){const p=cur();p.lk=p.lk||{};p.lk[i+'.'+j]=1;save();rowSync(i,j)}
+function unl(i,j,b){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Yakin buka kunci?';setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent='🔒 terkunci · buka'}},3000);return}const p=cur();delete p.lk[i+'.'+j];save();rowSync(i,j)}
+function setv(i,j,v,el){const p=cur(),k=i+'.'+j,a=S[i][3][j];if(isL(p,i,j))return;
+ if(el&&el.type==='number'){const n=parseFloat(v);if(v.trim()===''||!isFinite(n)||(a[1]==='e'&&(n<0||!Number.isInteger(n)))){el.value=p.s[k]??'';if(v.trim()!=='')msg('Input tidak valid, dikembalikan ke nilai semula');return}v=String(n);el.value=v}
+ if(v==='')return;p.s[k]=v;p.lk=p.lk||{};p.lk[k]=1;save();upd();rowSync(i,j)}
+function upd(){const p=cur();if(!p)return;
+ document.querySelectorAll('[data-m]').forEach(el=>{const[i,j]=el.dataset.m.split('.').map(Number);el.textContent=f2(mk(S[i][3][j],p.s[i+'.'+j],share(S[i])))});
+ document.querySelectorAll('[data-c]').forEach(el=>{const[i,j]=el.dataset.c.split('.').map(Number);el.textContent=(p.s[i+'.'+j]||0)+' / '+S[i][3][j][2]});
+ document.querySelectorAll('[data-s]').forEach(el=>el.textContent=f2(subScore(p,+el.dataset.s)));
+ $('#top').textContent=f2(total(p))+' / 100';lkUpd()}
+function render(){
+ $('#sel').innerHTML=D.p.map(p=>`<option value="${p.id}" ${p.id===D.sel?'selected':''}>${esc(p.n)}</option>`).join('')||'<option>(belum ada peserta)</option>';
+ $('#tabs').innerHTML=[...GK,'R'].map(g=>`<button class="${g===tab?'on':''}" onclick="tab='${g}';render()">${g==='R'?'Rekap':GN[g]}</button>`).join('');
+ const p=cur();$('#app').innerHTML=tab==='R'?rekap():p?pageG(p):'<p class=em>Tambahkan peserta terlebih dahulu.</p>'+'';
+ $('#app').innerHTML+='<p class=note>Nilai aspek dihitung otomatis: Ya/Tidak = bobot penuh atau nol, jumlah terpenuhi = proporsional, jumlah kesalahan = berkurang sebanding, batas waktu/nilai = penuh bila terpenuhi. Bobot aspek tanpa nilai tetap dibagi rata dari sisa nilai sub-kriteria. Data tersimpan di browser ini.</p>';
+ $('#top').textContent=p?f2(total(p))+' / 100':'';lkUpd()}
+function pick(v){D.sel=v;save();render()}
+function add(){const n=$('#nm').value.trim();if(!n)return;const id='p'+Date.now();D.p.push({id,n,s:{}});D.sel=id;$('#nm').value='';save();render()}
+let dc=0;function del(){const p=cur();if(!p)return;const b=$('#del');if(!dc){dc=1;b.textContent='Yakin?';setTimeout(()=>{dc=0;b.textContent='Hapus'},3000);return}
+ D.p=D.p.filter(x=>x!==p);D.sel=D.p[0]?.id||null;dc=0;b.textContent='Hapus';save();render()}
+const rgEd=(i,j,a)=>`<div class="rg">Rentang benar: <input class="rgi" type="number" step="any" value="${a[2]}" onchange="setrg(${i},${j},0,this)"> – <input class="rgi" type="number" step="any" value="${a[3]}" onchange="setrg(${i},${j},1,this)"> kPa</div>`;
+function setrg(i,j,w,el){const a=S[i][3][j],n=parseFloat(el.value),lo=w?a[2]:n,hi=w?n:a[3];if(!isFinite(n)){el.value=a[2+w];msg('Rentang tidak valid, dikembalikan');return}if(lo>hi){el.value=a[2+w];msg('Batas bawah harus ≤ batas atas');return}a[2+w]=n;D.cfg=D.cfg||{};D.cfg[i+'.'+j]=[a[2],a[3]];save();upd();msg('Rentang diperbarui, semua nilai dihitung ulang')}
+Object.entries(D.cfg||{}).forEach(([k,v])=>{const[i,j]=k.split('.'),a=S[i]&&S[i][3][j];if(a&&a[1]==='rg'){a[2]=v[0];a[3]=v[1]}});
+if(!D.sel&&D.p[0])D.sel=D.p[0].id;render();
+</script></body></html>
